@@ -1,0 +1,157 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+.edit-wrapper {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h3 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form-control, .form-select {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: gray;
+  color: white;
+}
+
+.image-preview {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.image-preview img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+</style>
+
+<div class="edit-wrapper">
+  <h3>Edit Listing</h3>
+
+  <form
+    method="POST"
+    action="/listings/<%= listing._id %>?_method=PUT"
+    enctype="multipart/form-data"
+    novalidate
+  >
+    <!-- Title -->
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input
+        type="text"
+        id="title"
+        name="listing[title]"
+        class="form-control"
+        value="<%= listing.title %>"
+        required
+      />
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="listing[description]"
+        class="form-control"
+        rows="3"
+        required
+      ><%= listing.description %></textarea>
+    </div>
+
+    <!-- Price -->
+    <div class="form-group">
+      <label for="price">Price per night (₹)</label>
+      <input
+        type="number"
+        id="price"
+        name="listing[price]"
+        class="form-control"
+        value="<%= listing.price %>"
+        required
+      />
+    </div>
+
+    <!-- Location -->
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input
+        type="text"
+        id="location"
+        name="listing[location]"
+        class="form-control"
+        value="<%= listing.location %>"
+        required
+      />
+    </div>
+
+    <!-- Country -->
+    <div class="form-group">
+      <label for="country">Country</label>
+      <input
+        type="text"
+        id="country"
+        name="listing[country]"
+        class="form-control"
+        value="<%= listing.country %>"
+        required
+      />
+    </div>
+
+    <!-- Existing Image -->
+    <div class="image-preview">
+      <p><strong>Current Image</strong></p>
+      <img
+        src="<%= listing.image.url || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c' %>"
+        alt="Current Listing Image"
+      />
+    </div>
+
+    <!-- Upload New Image -->
+    <div class="form-group">
+      <label for="image">Change Image (optional)</label>
+      <input
+        type="file"
+        id="image"
+        name="listing[image]"
+        class="form-control"
+        accept="image/*"
+      />
+    </div>
+
+    <div class="form-group" style="text-align: center;">
+      <button type="submit" class="btn btn-primary">Update Listing</button>
+      <a href="/listings/<%= listing._id %>" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>

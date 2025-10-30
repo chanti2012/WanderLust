@@ -1,0 +1,457 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+
+
+/* Navbar */
+
+.navbar{
+  height: 5rem;
+  background-color: white;
+}
+.fa-compass{
+  color: #fe424d;
+  font-size: 2rem;
+
+}
+
+.nav-link{
+  color: #222222 !important;
+}
+
+/* footer */
+.f-info-links a{
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links a:hover{
+  text-decoration: underline;
+}
+
+.f-info-links, .f-info-socials, .f-info-brand{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.f-info-socials i{
+  font-size: 1.2rem;
+  margin-right: 1rem;
+}
+
+
+.f-info{
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
+}
+
+/* Cards */
+
+.listing-card{
+  border: none !important;
+  margin-bottom: 2rem;
+  color: inherit;
+}
+
+.card-img-top{
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  height: 200px;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card-text p{
+  font-weight: 400 !important;
+}
+
+.card a{
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+a {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: block; /* makes the whole card clickable */
+}
+
+.row > a {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: block;
+}
+
+
+
+/* 🌗 Dark Mode Styles (Grey Theme, Updated) */
+body.dark-mode {
+  background-color: #2b2b2b;
+  color: #e6e6e6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure main layout areas blend with background */
+body.dark-mode .container,
+body.dark-mode .row,
+body.dark-mode .col,
+body.dark-mode .col-10,
+body.dark-mode .offset-1 {
+  background-color: #2b2b2b !important;
+  color: #e6e6e6;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background-color: #3a3a3a !important;
+  border-bottom: 1px solid #555;
+}
+
+body.dark-mode .nav-link,
+body.dark-mode .navbar-brand {
+  color: #f0f0f0 !important;
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .navbar-brand:hover {
+  color: #ffffff !important;
+}
+
+/* Toggle button */
+body.dark-mode #theme-toggle {
+  color: #f1f1f1;
+  border-color: #f1f1f1;
+}
+
+body.dark-mode #theme-toggle:hover {
+  background-color: #f1f1f1;
+  color: #2b2b2b;
+}
+
+/* Cards */
+body.dark-mode .listing-card,
+body.dark-mode .card {
+  background-color: #3c3c3c !important;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+/* Footer */
+body.dark-mode .f-info {
+  background-color: #353535;
+  color: #ccc;
+}
+
+body.dark-mode .f-info-links a {
+  color: #ccc;
+}
+
+/* Forms */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #444;
+  color: #fff;
+  border: 1px solid #666;
+}
+
+
+/* 🌙 Dark mode form styling */
+body.dark-mode form {
+  background-color: #2f2f2f !important;
+  color: #f0f0f0 !important;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* Form labels and headings */
+body.dark-mode label,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f0f0f0 !important;
+}
+
+/* Inputs, textareas, selects */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #3a3a3a !important;
+  color: #fff !important;
+  border: 1px solid #555 !important;
+  border-radius: 0.6rem !important;
+}
+
+/* Placeholder text */
+body.dark-mode ::placeholder {
+  color: #aaa !important;
+  opacity: 1;
+}
+
+/* File input */
+body.dark-mode input[type="file"] {
+  background-color: #3a3a3a !important;
+  color: #ccc !important;
+  border: 1px solid #555 !important;
+}
+
+/* Buttons inside forms */
+body.dark-mode button,
+body.dark-mode input[type="submit"] {
+  background-color: #fe424d !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+body.dark-mode button:hover,
+body.dark-mode input[type="submit"]:hover {
+  background-color: #ff5b63 !important;
+}
+
+/* 🌙 Dark mode - edit/new listing form container */
+body.dark-mode .edit-form-container {
+  background-color: #2f2f2f !important;
+  color: #f0f0f0 !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* Heading inside form container */
+body.dark-mode .edit-form-container h3 {
+  color: #f0f0f0 !important;
+}
+
+/* Labels inside the form */
+body.dark-mode .edit-form-container label {
+  color: #ddd !important;
+}
+
+/* Inputs, textareas, selects (overrides Bootstrap defaults) */
+body.dark-mode .edit-form-container input,
+body.dark-mode .edit-form-container textarea,
+body.dark-mode .edit-form-container select {
+  background-color: #3a3a3a !important;
+  color: #fff !important;
+  border: 1px solid #555 !important;
+  
+}
+
+/* Placeholder text */
+body.dark-mode .edit-form-container ::placeholder {
+  color: #aaa !important;
+}
+
+/* Submit button in dark mode */
+body.dark-mode .edit-form-container button {
+  background-color: green !important;
+  color: #fff !important;
+}
+
+body.dark-mode .edit-form-container button:hover {
+  background-color: #ff5b63 !important;
+}
+
+
+/* 🕶️ Dark mode: ensure no gray edges are visible */
+body.dark-mode .listing-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* Make show-card background blend smoothly */
+.show-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* 🌙 Review Cards - dark mode fix */
+body.dark-mode .review-card {
+  background-color: #2b2b2b !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  color: #e0e0e0 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* smooth lift */
+}
+
+body.dark-mode .review-card .card-body {
+  background-color: #2e2e2e !important;
+}
+
+body.dark-mode .review-card form {
+  background-color: transparent !important;
+}
+
+body.dark-mode .review-card button {
+  background-color: #dc3545 !important; /* keep delete red */
+  color: #fff !important;
+  border: none;
+}
+
+
+body.dark-mode .review-card form button {
+  background-color: #333 !important; /* neutral by default */
+  color: greenyellow !important;
+  border: none !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Red only on hover */
+body.dark-mode .review-card form button:hover {
+  background-color: #dc3545 !important; /* Bootstrap red */
+  color: #fff !important;
+}
+
+
+
+
+
+/* MAP */
+
+#map {
+   height: 400px;
+   width: 100vh; 
+}
+
+/* 🌙 Search Bar & Button - Dark Mode Fix */
+body.dark-mode .srch {
+  background-color: transparent !important;
+}
+
+body.dark-mode .srch .form-control {
+  background-color: #3a3a3a !important;
+  color: #f0f0f0 !important;
+  border: 1px solid #666 !important;
+  border-radius: 2rem !important;
+  padding: 0.6rem 1.2rem !important;
+}
+
+body.dark-mode .srch .form-control::placeholder {
+  color: #aaa !important;
+}
+
+body.dark-mode .srch .search-btn {
+  background-color: #fe424d !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 2rem !important;
+  padding: 0.6rem 1.2rem !important;
+  transition: background-color 0.3s ease;
+}
+
+body.dark-mode .srch .search-btn:hover {
+  background-color: green !important;
+}
+
+body.dark-mode .d-flex {
+  padding: 0%; /* small consistent padding */
+  text-align: center;
+  border-radius: 2rem; /* smooth rounded shape */
+  background-color: #2f2f2f; /* match dark mode theme */
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.05); /* subtle depth */
+  align-items: center; /* vertically center input + button */
+  justify-content: center; /* center within parent */
+  gap: 0.01rem; /* space between input & button */
+}
+
+/* 🌙 Dark Mode - Tax Toggle */
+body.dark-mode .tax-toggle {
+  border: 1px solid #666 !important;
+  background-color: #333 !important;
+  color: #fff !important;
+}
+
+body.dark-mode .form-check-label {
+  color: #ddd !important;
+}
+
+body.dark-mode .form-check-input {
+  background-color: #555 !important;
+  border: 1px solid #777 !important;
+}
+
+body.dark-mode .btn.btn-secondary {
+  background-color: #ff5a5f;  /* darker background */
+  color: #fff;             /* white text */
+  border: none;            /* remove border */
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .btn.btn-secondary:hover {
+  background-color:  green;  /* red hover */
+  transform: translateY(-2px);
+}
+
+body.dark-mode .btn.btn-danger {
+  background-color: #333;   /* dark neutral background */
+  color: #fff;              /* white text */
+  border: none;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .btn.btn-danger:hover {
+  background-color: #dc3545; /* bright red hover */
+  transform: translateY(-2px);
+}
+
+/* 🔧 Remove the long dark background in dark mode */
+body.dark-mode .col-10,
+body.dark-mode .btns {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* 🧹 Fix dark mode buttons area */
+body.dark-mode .btns.d-flex {
+  justify-content: flex-start !important; /* align buttons to left */
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* 🧱 Remove shadow/glow behind delete button */
+body.dark-mode .btn-danger {
+  background-color: #ff4d4d !important; /* clean red */
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 🧱 Remove any glow/shadow on wrapper */
+body.dark-mode .col-10 {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* 🧹 Remove unwanted background and shadow from the form in dark mode */
+body.dark-mode .btns form {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}

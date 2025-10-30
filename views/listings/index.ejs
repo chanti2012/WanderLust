@@ -1,0 +1,274 @@
+<% layout('layouts/boilerplate') %> 
+<body>
+  <!-- <h3>All Listings</h3> -->
+  <style>
+  #filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 0;
+  }
+
+  .filter {
+    text-align: center;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+  }
+
+  .filter i {
+    font-size: 1.4rem; /* smaller base size */
+    color: white;
+    margin-bottom: 0.3rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .filter:hover i {
+    transform: scale(1.2); /* slightly enlarge on hover */
+    color: #ff5a5f;
+  }
+
+
+  .filter p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: grey;
+    transition: color 0.3s ease;
+  }
+
+  .filter:hover {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+
+  .filter:hover i,
+  .filter:hover p {
+    color: #ff5a5f; /* red on hover */
+  }
+
+  .filter i {
+    font-size: 1.4rem; /* base size */
+    color: var(--icon-color, #444); /* fallback dark color */
+    margin-bottom: 0.3rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+/* Hover effect for all modes */
+  .filter:hover i {
+    transform: scale(1.2);
+    color: #ff5a5f;
+  }
+
+/* Dark mode support */
+  @media (prefers-color-scheme: dark) {
+    .filter i {
+      color: grey;
+    }
+  }
+
+  .tax-info {
+    display: none;
+
+  }
+  .tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 3.25rem;
+    padding: 1rem;
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+  }
+
+  /* --- Responsive behavior for filters --- */
+
+/* Hide dropdown by default */
+.filter-dropdown {
+  display: none;
+}
+
+/* Adjust spacing and scaling for medium screens */
+@media (max-width: 1200px) {
+  #filters {
+    gap: 1.2rem;
+  }
+
+  .filter i {
+    font-size: 1.2rem;
+  }
+
+  .filter p {
+    font-size: 0.85rem;
+  }
+}
+
+/* For tablets: slightly tighter layout */
+@media (max-width: 992px) {
+  #filters {
+    gap: 0.8rem;
+  }
+
+  .filter i {
+    font-size: 1.1rem;
+  }
+
+  .filter p {
+    font-size: 0.8rem;
+  }
+}
+
+/* For small screens — hide icons, show dropdown */
+@media (max-width: 768px) {
+  #filters {
+    display: none;
+  }
+
+  .filter-dropdown {
+    display: block;
+  }
+}
+
+/* --- Dark mode styles for dropdown --- */
+body.dark-mode .filter-dropdown .btn {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+body.dark-mode .filter-dropdown .btn:hover {
+  background-color: #444;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: #333;
+  color: #fff;
+}
+
+body.dark-mode .dropdown-item {
+  color: #fff;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background-color: #555;
+}
+
+
+  </style>
+
+  <div class="dropdown filter-dropdown text-center mt-3">
+    <button
+      class="btn btn-outline-dark dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      Filter Categories
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="/listings/category/Trending"><i class="fa-solid fa-fire"></i> Trending</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Rooms"><i class="fa-solid fa-bed"></i> Rooms</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Iconic Cities"><i class="fa-solid fa-mountain-city"></i> Iconic Cities</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Mountains"><i class="fa-solid fa-mountain"></i> Mountains</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Castels"><i class="fa-brands fa-fort-awesome"></i> Castels</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Amazing Pools"><i class="fa-solid fa-person-swimming"></i> Amazing Pools</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Camping"><i class="fa-solid fa-campground"></i> Camping</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Farms"><i class="fa-solid fa-tractor"></i> Farms</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Artics"><i class="fa-solid fa-snowflake"></i> Artics</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Domes"><i class="fa-solid fa-igloo"></i> Domes</a></li>
+      <li><a class="dropdown-item" href="/listings/category/Boats"><i class="fa-solid fa-ship"></i> Boats</a></li>
+    </ul>
+</div>
+
+  <div id="filters">
+    <div class="filter" onclick="window.location.href='/listings/category/Trending'">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Rooms'">
+      <div><i class="fa-solid fa-bed"></i></div>
+      <p>Rooms</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Iconic Cities'">
+      <div><i class="fa-solid fa-mountain-city"></i></div>
+      <p>Iconic Cities</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Mountains'">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Castels'">
+      <div><i class="fa-brands fa-fort-awesome"></i></div>
+      <p>Castels</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Amazing Pools'">
+      <div><i class="fa-solid fa-person-swimming"></i></div>
+      <p>Amazing Pools</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Camping'">
+      <div><i class="fa-solid fa-campground"></i></div>
+      <p>Camping</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Farms'">
+      <div><i class="fa-solid fa-tractor"></i></div>
+      <p>Farms</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Artices'">
+      <div><i class="fa-solid fa-snowflake"></i></div>
+      <p>Artics</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Domes'">
+      <div><i class="fa-solid fa-igloo"></i></div>
+      <p>Domes</p>
+    </div>
+    <div class="filter" onclick="window.location.href='/listings/category/Boats'">
+      <div><i class="fa-solid fa-ship"></i></div>
+      <p>Boats</p>
+    </div>
+    <div class="tax-toggle">
+      <div class="form-check-reverse form-switch">
+        <input
+         class="form-check-input" 
+         type="checkbox" 
+         role="switch" 
+         id="flexswitchCheckDefault"
+        />
+        <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+      </div>
+    </div>
+  </div>
+  <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-1 g-4 mt-3">
+    <% for(let listing of allListings){ %>
+      <div class="card col listing-card">
+        <a href="/listings/<%= listing._id %>" style="text-decoration: none; color: inherit; display: block;">
+          <img
+             src="<%= listing.image.url || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c' %>"
+             class="card-img-top"
+             alt="listing_image" 
+          />
+
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %></b><br>
+              &#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : "Price not available" %> /night
+              <i class="tax-info">&nbsp; &nbsp;+18% GST</i>
+            </p> 
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+  <script>
+    let taxSwitch = document.getElementById("flexswitchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+      let taxInfo = document.getElementsByClassName("tax-info");
+      for(info of taxInfo) {
+        if(info.style.display != "inline"){
+          info.style.display = "inline";
+        } else {
+          info.style.display = "none";
+        }
+      }
+    });
+  </script>
+</body>
